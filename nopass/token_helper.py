@@ -1,6 +1,7 @@
-from datetime import datetime
+import datetime
 
 from django.core.mail import send_mail
+from django.utils import timezone
 
 from nopass.models import AuthToken
 
@@ -11,7 +12,7 @@ MESSAGE_HTML = "Your auth token: <strong>{token!s}<strong>"
 
 
 def _create_temp_token(email: str) -> AuthToken:
-    return AuthToken.objects.create(email=email, expire_at=datetime.now())
+    return AuthToken.objects.create(email=email, expire_at=timezone.now() + datetime.timedelta(minutes=15))
 
 
 def _send_token(token: AuthToken) -> bool:
