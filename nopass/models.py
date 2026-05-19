@@ -5,7 +5,7 @@ from django.utils import timezone
 
 
 def generate_token():
-    return None
+    return uuid.uuid4().hex[:6]
 
 
 class TokenManager(models.Manager):

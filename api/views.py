@@ -11,6 +11,8 @@ logger = logging.getLogger(__name__)
 
 
 class APIStatsView(APIView):
+    authentication_classes = [TempTokenAuthentication]
+
     def get(self, request, *args, **kwargs):
         stats = {
             "events": SportEvent.objects.all().count(),
