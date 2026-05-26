@@ -71,6 +71,7 @@ class TestSportEventCreateBulkViewSet(APITransactionTestCase):
         )
 
         response = self.client.get(f"{self._url}{event.id}/", format="json")
+        assert 'results' not in response.json()
         assert response.json() == {
             "id": str(event.id),
             "created_at": mock.ANY,

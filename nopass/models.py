@@ -5,7 +5,7 @@ from django.utils import timezone
 
 
 def generate_token():
-    return None
+    return uuid.uuid4().hex[:6]
 
 
 class TokenManager(models.Manager):
@@ -29,6 +29,7 @@ class AuthToken(models.Model):
     is_active = models.BooleanField(default=True)
 
     objects = TokenManager()
+    is_authenticated = True
 
     class Meta:
         get_latest_by = "created_at"

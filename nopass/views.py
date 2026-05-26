@@ -18,6 +18,7 @@ class ObtainTempToken(APIView):
             data=request.data, context={"request": request}
         )
         serializer.is_valid(raise_exception=True)
+        success = create_and_send_token(serializer.validated_data["email"])
 
         if success:
             status_code = status.HTTP_200_OK
