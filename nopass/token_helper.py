@@ -16,13 +16,17 @@ def _create_temp_token(email: str) -> AuthToken:
 
 
 def _send_token(token: AuthToken) -> bool:
-    send_mail(
-        subject=MESSAGE_SUBJECT,
-        message=MESSAGE_PLAINTEXT.format(token=token.key),
-        from_email=MESSAGE_FROM_EMAIL,
-        recipient_list=[token.email],
-    )
-    return True
+    try:
+        send_mail(
+            subject=MESSAGE_SUBJECT,
+            message=MESSAGE_PLAINTEXT.format(token=token.key),
+            from_email=MESSAGE_FROM_EMAIL,
+            recipient_list=[token.email],
+            html_message=MESSAGE_HTML.format(token=token.key),
+        )
+        return True
+    except Exception:
+        return False
 
 
 def create_and_send_token(email: str) -> bool:
